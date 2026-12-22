@@ -1,0 +1,85 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+async function check(){
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+  for(const width of [390,768,1440]){
+   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
+   const errors=[]
+   page.on('pageerror',e=>{console.error(e.stack);errors.push(e.message)})
+   await page.route(/^https?:/,route=>route.abort())
+   await page.goto(pathToFileURL(__dirname+'/index.html').href)
+   assert.equal(await page.locator('#catalog-query,.steps li,.service-list details,.questions').count(),0)
+   for(const id of ['brands','solutions','systems','categories','builder','contact','offers','process','knowledge','faq']){
+    await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+    await page.locator('#'+id+':not([data-pending])').waitFor({state:'attached',timeout:2500})
+    if(id==='categories'){
+     assert.equal(await page.locator('#catalog-results .product').count(),4)
+     assert.equal(await page.locator('.steps li,.questions').count(),0)
+    }
+   }
+   assert.equal(await page.locator('.steps li').count(),4)
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+   assert.equal(await page.evaluate(()=>items.length),13)
+   assert.equal(await page.evaluate(()=>reviewPlan([0,2,3,1,4,5,6,7]).issues.length),3)
+   assert.match(await page.evaluate(()=>fitHint(359,1000)),/^\u0110\u1ee7/)
+   assert.match(await page.evaluate(()=>fitHint(358,999)),/1 mm.*1 W/)
+   await page.locator('#bag').click({timeout:2500})
+   assert.ok(await page.locator('dialog').isVisible())
+   await page.keyboard.press('Escape')
+   await page.evaluate(()=>{change(9,1);pickPart(0,'8')})
+   await page.locator('#close').click()
+   assert.equal(await page.locator('.service-list details').count(),6)
+   await page.locator('#catalog-query').click({timeout:3000})
+   await page.selectOption('#catalog-sort','brand')
+   const products=page.locator('#catalog-results .product')
+   assert.equal(await products.count(),4)
+   for(const count of [8,12,13]){
+    await page.evaluate(()=>document.querySelector('#catalog-more').scrollIntoView({block:'center',behavior:'instant'}))
+    await products.nth(count-1).waitFor({timeout:2000})
+    assert.equal(await products.count(),count)
+   }
+   assert.ok(await page.locator('#catalog-more').isHidden())
+   assert.ok(await products.evaluateAll(cards=>cards.every(card=>{
+    const photo=card.querySelector('.product-photo').getBoundingClientRect()
+    return photo.bottom<=card.querySelector('.type').getBoundingClientRect().top &&
+     card.scrollWidth<=card.clientWidth
+   })))
+   await page.fill('#catalog-query','RTX')
+   assert.equal(await products.count(),3)
+   await page.selectOption('#catalog-category',{index:1})
+   assert.equal(await products.count(),0)
+   await page.click('.catalog-tools button[type=reset]')
+   await products.first().waitFor({timeout:2000})
+   assert.equal(await products.count(),4)
+   await products.first().locator(".product-detail").click({timeout:3000})
+   assert.ok(await page.locator('dialog').isVisible())
+   await page.keyboard.press('Escape')
+   await page.evaluate(()=>advice(0))
+   assert.equal(await page.locator('dialog select').inputValue(),await page.evaluate(()=>builds[0].usage))
+   await page.locator('dialog form button').click()
+   assert.ok((await page.innerText('#draft output')).includes(await page.evaluate(()=>builds[0].title)))
+   await page.keyboard.press('Escape')
+   await page.fill('#catalog-query','RAM')
+   await page.locator('.add-part').first().click()
+   assert.ok(await page.evaluate(()=>current.includes(3)))
+   await page.fill('#catalog-query','nonexistent')
+   assert.equal(await page.inputValue('#catalog-query'),'nonexistent')
+   assert.match(await page.innerText('#catalog-results'),/Chưa tìm thấy/)
+   await page.evaluate(()=>{savePlan(0);duplicatePlan(0);document.querySelector('#compare').click()})
+   assert.ok(await page.locator('dialog table').isVisible())
+   await page.reload()
+   assert.deepEqual(await page.evaluate(()=>plans.map(p=>p.parts[0])),[8,8])
+   assert.deepEqual(await page.evaluate(()=>[cart[9],current[0]]),[1,8])
+   await page.goto(pathToFileURL(__dirname+'/index.html').href+'#categories')
+   await page.reload()
+   await page.locator('#catalog-query').waitFor({timeout:2500})
+   assert.equal(await products.count(),4)
+   assert.deepEqual(errors,[])
+   console.log(width,'OK')
+   await page.close()
+  }
+ }finally{await browser.close()}
+}
+check().catch(error=>{console.error(error);process.exitCode=1})

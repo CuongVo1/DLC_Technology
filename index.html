@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07151D">
+<title>Lắp ráp PC theo nhu cầu và linh kiện máy tính | DLC Technology</title>
+<meta name="description" content="Chọn cấu hình PC để chơi game, dựng phim, kết xuất 3D hoặc làm việc văn phòng. DLC Technology tư vấn linh kiện, lắp ráp, nâng cấp và sửa chữa máy tính.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<a class="skip" href="#home">Đến nội dung chính</a>
+<svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ic-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+<symbol id="ic-pc-case" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M15 14h.01"/><path d="M9 6h6"/><path d="M9 10h6"/></symbol>
+<symbol id="ic-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></symbol>
+<symbol id="ic-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="ic-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="ic-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></symbol>
+<symbol id="ic-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+<symbol id="ic-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="ic-settings-2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+<symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+<symbol id="ic-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+</defs></svg>
+<header>
+<a class="logo" href="#home" aria-label="DLC Technology"><svg viewBox="0 0 118 32" aria-hidden="true"><path fill="var(--dlc-primary)" d="M9 1h27q10 0 7 10l-4 13q-2 7-11 7H0l6-18h11l-3 9h14l4-12H6z"/><path fill="currentColor" d="M50 1h12l-7 21h22l-3 9H40zM118 1l-3 9H94l-4 12h21l-3 9H84q-9 0-6-10l4-12q3-8 12-8z"/></svg>TECHNOLOGY</a>
+<button id="menu" aria-label="Mở trình đơn"><svg class="icon" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+<nav aria-label="Điều hướng chính"></nav><button id="snow" title="Trang trí Giáng sinh" aria-label="Trang trí Giáng sinh" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ic-snowflake"/></svg></button><button id="search" aria-label="Tìm kiếm"><svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg></button>
+<button id="bag" aria-label="Giỏ hàng"><svg class="icon" aria-hidden="true"><use href="#ic-shopping-cart"/></svg><b>0</b></button></header>
+<main>
+<section class="hero" id="home" tabindex="-1">
+<div class="garland" aria-hidden="true" hidden></div>
+<div class="light" aria-hidden="true">
+ <svg viewBox="0 0 960 650" preserveAspectRatio="none">
+  <defs><linearGradient id="weave" x1="0" y1="1" x2="1" y2="0">
+   <stop stop-color="var(--dlc-primary-dark)" stop-opacity="0"/><stop offset=".36" stop-color="var(--dlc-primary)"/>
+   <stop offset=".7" stop-color="var(--dlc-primary-dark)"/><stop offset="1" stop-color="var(--dlc-primary)"/>
+  </linearGradient></defs>
+  <g fill="none" id="threads" stroke="url(#weave)" stroke-width="1" opacity=".45"></g>
+ </svg>
+</div>
+<div class="copy">
+ <div class="greeting" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0 14 9 23 12 14 14 12 24 10 14 1 12 10 9Z"/></svg>Giáng sinh an lành <span>cùng DLC</span></div>
+ <div class="eyebrow">DLC Technology <span>/</span> GIẢI PHÁP MÁY TÍNH</div>
+ <h1>Chọn PC theo <span>nhu cầu của bạn.</span></h1>
+ <p>Tìm máy tính cho công việc, sáng tạo và chơi game. Tự chọn linh kiện và kiểm tra cấu hình theo ngân sách của bạn.</p>
+ <div class="actions">
+  <a class="cta" href="#builder">Tự xây dựng PC <span aria-hidden="true">↗</span></a>
+  <a href="#systems">Xem máy tính</a>
+ </div>
+ <a class="repair" href="#offers">Đã có PC? <span>Khám phá dịch vụ nâng cấp và sửa chữa</span></a>
+</div>
+<div id="art" data-model="" data-expected-model="assets/models/msi-rtx-5090-suprim-soc.glb">
+<div id="tower">
+ <img fetchpriority="high" alt="MSI MEG Vision X AI 2nd">
+ <div class="tower-info"><small>Máy nguyên bộ tham khảo</small><strong>MSI MEG Vision X AI 2nd</strong>
+ <button onclick="systemDetail(0)">Thông số từ MSI</button></div>
+</div>
+<div id="gpu-view" hidden>
+<div id="stage"><img id="photo" decoding="async" alt="MSI GeForce RTX 5090 32G SUPRIM SOC"></div>
+<div class="caption">
+ <button onclick="checkGPU()" aria-label="Xem MSI GeForce RTX 5090 32G SUPRIM SOC và kiểm tra nguồn, vỏ máy">
+  <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#ic-cpu"/></svg></span>
+  <span>MSI GeForce RTX™ 5090<small>SUPRIM SOC · 32 GB GDDR7</small><small class="link">Kiểm tra nguồn và vỏ máy</small></span>
+ </button>
+ <small id="model-status" role="status">Ảnh từ MSI · Chưa có mô hình 3D</small>
+</div>
+</div>
+ <div class="hero-switch" role="group" aria-label="Sản phẩm nổi bật">
+  <button aria-pressed="true" onclick="heroView(false)">Máy nguyên bộ</button>
+  <button aria-pressed="false" onclick="heroView(true)">Card đồ họa</button>
+ </div>
+</div>
+</section>
+<section id="brands" class="brands" aria-label="Lọc linh kiện theo thương hiệu">
+ <template>
+ <div class="brand-window">
+  <div class="brand-track" id="brand-track">
+   <div class="brand-set">
+    <button data-query="AMD" aria-label="Linh kiện AMD"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg" alt="AMD" width="108" height="26"><span hidden>AMD</span></button>
+    <button data-query="GeForce" aria-label="Card NVIDIA GeForce"><img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" width="140" height="26"><span hidden>NVIDIA</span></button>
+    <button data-query="MSI" aria-label="Linh kiện MSI"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Micro-Star_International_logo.svg" alt="MSI" width="108" height="27"><span hidden>MSI</span></button>
+    <button data-query="Kingston" aria-label="Linh kiện Kingston"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Kingston_Technology_Corporation_logo.png" alt="Kingston" width="144" height="29"><span hidden>Kingston</span></button>
+   </div>
+  </div>
+ </div>
+ <button id="brand-motion" aria-controls="brand-track" aria-label="Tạm dừng dải logo" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+ </button>
+ </template>
+</section>
+<section id="solutions" class="block">
+ <div class="eyebrow">01 · KHÁM PHÁ NHU CẦU</div><div class="heading"><h2>Bạn dùng PC để làm&nbsp;gì?</h2><a class="link" href="#systems">Chưa rõ cấu hình? Xem giải pháp mẫu</a></div>
+ <div class="chooser" role="group" aria-label="Nhu cầu sử dụng"></div>
+ <div id="popular" aria-live="polite"></div>
+</section>
+<section id="systems" class="block">
+ <div class="eyebrow">02 · CHỌN SẢN PHẨM</div><div class="heading"><h2>Máy tính tham khảo</h2><p>Thông tin từ nhà sản xuất. Giá và tình trạng hàng cần được xác nhận.</p></div>
+ <div id="showroom"></div>
+</section>
+<section id="categories" class="block">
+ <template>
+ <div class="heading"><h2>Linh&nbsp;kiện máy&nbsp;tính</h2><button class="link" onclick="catalog()">Xem tất cả</button></div>
+ <form class="catalog-tools" role="search" aria-label="Linh kiện máy tính">
+  <label>Tìm linh kiện<input id="catalog-query" type="search" placeholder="Tên, mã hoặc hãng"></label>
+  <label>Danh mục<select id="catalog-category"><option value="">Tất cả danh mục</option></select></label>
+  <label>Sắp xếp<select id="catalog-sort"><option value="name">Tên A–Z</option><option value="brand">Thương hiệu</option></select></label>
+  <button type="reset" class="link">Đặt lại</button>
+ </form>
+ <div class="catalog-info"><strong role="status" id="catalog-count"></strong><small>Danh mục mẫu · Liên hệ để xác nhận giá và tồn kho</small></div>
+ <div id="catalog-results" class="catalog-grid"></div>
+ <button id="catalog-more" class="link" aria-controls="catalog-results" hidden>Xem thêm linh kiện ↓</button>
+ </template>
+</section>
+<section id="builder" class="block">
+ <div class="builder-intro"><div><div class="eyebrow">03 · XÂY DỰNG CẤU HÌNH · DLC PC BUILDER</div>
+ <h2>Tự xây dựng PC</h2><p>Chọn linh kiện, kiểm tra tương thích và lưu hai cấu hình để so sánh.</p></div><span class="builder-mark">0 / 8</span></div>
+ <div class="heading"><span class="builder-kicker">CẤU HÌNH CỦA BẠN</span><button class="secondary" id="compare">So sánh hai cấu hình</button></div>
+ <div class="workbench">
+  <div class="component-list" id="slots"></div>
+  <aside>
+   <div id="assessment" aria-live="polite"></div>
+   <div class="save-row"><button onclick="savePlan(0)">Lưu bản A</button><button onclick="savePlan(1)">Lưu bản B</button></div>
+   <div id="saved-plans"></div><button hidden id="undo-plan">Hoàn tác thay đổi</button>
+   <p id="plan-status" role="status"></p><p class="demo-note">Bản demo · giá và tồn kho chưa được cung cấp · cấu hình được lưu trên thiết bị này.</p>
+   <button class="cta" id="to-cart">Thêm vào giỏ</button>
+   <div class="plan-controls"><button id="export-plan">Tải danh sách</button><button id="reset-plan">Làm lại</button></div>
+  </aside>
+ </div>
+</section>
+<section id="contact" class="block split">
+ <template>
+ <div id="about"><div class="eyebrow">Vì sao chọn DLC?</div>
+ <h2>Tư&nbsp;vấn và lắp&nbsp;ráp&nbsp;PC</h2>
+ <p>DLC Technology giúp cá&nbsp;nhân và doanh&nbsp;nghiệp chọn cấu&nbsp;hình theo ngân&nbsp;sách. Trước khi lắp&nbsp;ráp, chúng tôi báo giá và nêu rõ nguồn&nbsp;gốc từng linh&nbsp;kiện.</p>
+ <p>Chúng tôi kiểm&nbsp;tra máy trước khi giao, hướng&nbsp;dẫn bảo&nbsp;hành và hỗ&nbsp;trợ kỹ&nbsp;thuật sau khi bàn&nbsp;giao.</p></div>
+ <div class="consult"><div class="eyebrow">04 · TƯ VẤN</div><h3>Muốn trao đổi trước khi chọn?</h3><p>Ghi lại ngân sách, phần mềm và trò chơi bạn thường dùng. Bạn có thể sao chép yêu cầu hoặc tải về để gửi cho tư vấn viên.</p>
+ <button class="cta" onclick="advice()">Soạn yêu cầu tư vấn</button><p class="demo-note">Bản nháp chỉ được tạo trên thiết bị của bạn, chưa gửi đến DLC.</p></div>
+ </template>
+</section>
+<section id="offers" class="block split">
+ <template>
+ <div><div class="eyebrow">05 · SỬ DỤNG DỊCH VỤ</div><h2>Dịch&nbsp;vụ máy&nbsp;tính</h2>
+ <img loading="lazy" decoding="async" src="https://storage-asset.msi.com/global/picture/image/feature/power/MAG/A850GL-PCIE5/msi-mag-a850gl-power-and-components.png" alt="Bộ nguồn MSI MAG A850GL PCIE5 và linh kiện PC"></div>
+ <div class="service-list"></div>
+ </template>
+</section>
+<section class="block" id="process">
+ <template>
+ <div class="eyebrow">Quy trình tham khảo</div><h2>Từ ý&nbsp;tưởng đến bàn làm&nbsp;việc</h2>
+ <ol class="steps" role="list">
+  <li>
+   <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#ic-headset"/></svg></span>
+   <h3>Trao đổi nhu&nbsp;cầu</h3>
+   <p>Bạn chia sẻ ngân sách, phần mềm thường dùng và linh kiện muốn giữ lại.</p>
+  </li>
+  <li>
+   <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#ic-settings-2"/></svg></span>
+   <h3>Chốt cấu&nbsp;hình</h3>
+   <p>Bạn cùng DLC xem lại thông số, giá và bảo hành của từng linh kiện.</p>
+  </li>
+  <li>
+   <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#ic-wrench"/></svg></span>
+   <h3>Lắp&nbsp;ráp và kiểm&nbsp;tra</h3>
+   <p>Kỹ thuật viên lắp máy, kiểm tra kết nối, nhiệt độ và độ ổn định khi chạy thử.</p>
+  </li>
+  <li>
+   <span class="step-icon" aria-hidden="true"><svg class="icon"><use href="#ic-monitor"/></svg></span>
+   <h3>Nhận máy</h3>
+   <p>Bạn đối chiếu cấu hình, kiểm tra phụ kiện và nhận hướng dẫn bảo hành.</p>
+  </li>
+ </ol>
+ </template>
+</section>
+<section id="knowledge" class="block split">
+ <template>
+ <div><h2>Hướng&nbsp;dẫn chọn linh&nbsp;kiện</h2><p>Đọc thông&nbsp;số và kiểm&nbsp;tra xem linh&nbsp;kiện có phù&nbsp;hợp với máy của bạn không.</p></div>
+ <div class="stories"></div>
+ </template>
+</section>
+<section id="faq" class="block split">
+ <template>
+ <div><h2>Câu hỏi thường gặp</h2><p>Những điều cần biết trước khi lắp hoặc nâng cấp PC.</p><a class="link" href="#builder">Thử chọn cấu hình</a></div>
+ <div class="questions">
+  <details><summary>Chưa biết chọn linh kiện, bắt đầu từ đâu?</summary><p>Chọn nhu cầu sử dụng ở đầu trang, bỏ chọn món đã có rồi nhấn “Tùy chỉnh cấu hình”. Bạn có thể lưu hai phương án để so sánh.</p></details>
+  <details><summary>Nên nâng cấp hay lắp máy mới?</summary><p>Ghi lại cấu hình cũ và tác vụ đang chạy chậm. So sánh chi phí thay từng phần với chi phí đổi cả nền tảng, gồm CPU, bo mạch chủ và RAM.</p></details>
+  <details><summary>Có bắt buộc mua card đồ họa rời?</summary><p>Hai CPU Ryzen trong danh mục có đồ họa tích hợp. Bạn cần bo mạch chủ có cổng xuất hình phù hợp. Với game hoặc phần mềm 3D, hãy đối chiếu yêu cầu GPU của ứng dụng.</p></details>
+  <details><summary>Làm sao biết CPU có dùng được với bo mạch chủ?</summary><p>Tra đúng mã CPU trong danh sách hỗ trợ của hãng bo mạch chủ và kiểm tra phiên bản BIOS yêu cầu. Chỉ trùng socket chưa đủ.</p><a href="https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/support" class="link" target="_blank" rel="noopener">Tra cứu trên MSI</a></details>
+  <details><summary>Có thể tận dụng nguồn và vỏ máy cũ không?</summary><p>Kiểm tra công suất, đầu cấp điện, khoảng trống dành cho card và vị trí lắp tản nhiệt. Nếu dùng RTX 5090 SUPRIM SOC, bạn có thể nhập hai thông số đầu vào công cụ kiểm tra.</p><button class="link" onclick="checkGPU()">Kiểm tra chiều dài card và công suất nguồn</button></details>
+  <details><summary>Lưu cấu hình có đồng nghĩa với đặt hàng?</summary><p>Không. Bản A và B lưu trong trình duyệt nếu thiết bị cho phép. Tải tệp để giữ bản sao. Bản demo không gửi đơn hàng, thu tiền hay xác nhận tồn kho.</p></details>
+ </div>
+ </template>
+</section>
+</main><footer>
+ <div><b>DLC Technology</b><p>Tư vấn, lắp ráp và nâng cấp PC.</p><button class="link" onclick="advice()">Soạn yêu cầu tư vấn ↗</button></div>
+ <div><b>Sản phẩm</b><a href="#systems">Máy nguyên bộ</a><a href="#categories">Linh kiện</a><a href="#builder">Tự chọn cấu hình</a></div>
+ <div><b>Dịch vụ</b><a href="#offers">Lắp ráp và nâng cấp</a><button onclick="detail(3)">Sửa chữa và bảo trì</button><a href="#process">Quy trình tham khảo</a></div>
+ <div><b>Hỗ trợ</b><a href="#faq">Câu hỏi thường gặp</a><button id="policy">Tra cứu sản phẩm</button><a href="#knowledge">Kiến thức</a><a href="#contact">Tư vấn</a></div>
+</footer>
+<a id="back-top" href="#home" aria-label="Về đầu trang" hidden>↑</a>
+<dialog aria-labelledby="title"><button id="close" aria-label="Đóng">×</button><div id="panel"></div><div class="sr-only" id="cart-update" role="status"></div></dialog>
+<script src="navigation.js"></script>
+<script src="catalog.js"></script>
+<script src="hero.js"></script>
+<script src="store.js"></script>
+<script src="cart.js"></script>
+<script src="solutions.js"></script>
+<script src="builder.js"></script>
+<script src="app.js"></script>
+</html>
